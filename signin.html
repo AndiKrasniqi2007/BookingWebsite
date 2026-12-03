@@ -76,6 +76,26 @@
             box-shadow: 0 0 0 3px rgba(67, 160, 71, 0.12);
         }
 
+            .password-box {
+             position: relative;
+              width: 100%;
+}
+
+             .password-box input {
+             padding-right: 65px;
+}
+
+             .password-box span {
+            position: absolute;
+              right: 15px;
+               top: 50%;
+             transform: translateY(-50%);
+                 cursor: pointer;
+              color: #552f5a;
+                 font-size: 13px;
+                  font-weight: bold;
+}
+
         input[type="submit"] {
             background-color: #552f5a;
             color: white;
@@ -124,8 +144,14 @@
             <input type="text" name="username"
                    placeholder="Username" required>
 
-            <input type="password" name="password"
-                   placeholder="Password" required>
+            <div class="password-box">
+    <input type="password" id="password" name="password"
+           placeholder="Password" required>
+
+    <span onclick="showHidePassword()" id="toggle">
+        Show
+    </span>
+</div>
 
             <input type="submit" name="signin" value="Sign In">
         </form>
@@ -135,6 +161,22 @@
             <a href="signup.html">Sign Up</a>
         </div>
     </div>
+
+
+    <script>
+    function showHidePassword() {
+        let password = document.getElementById("password");
+        let toggle = document.getElementById("toggle");
+
+        if (password.type === "password") {
+            password.type = "text";
+            toggle.innerHTML = "Hide";
+        } else {
+            password.type = "password";
+            toggle.innerHTML = "Show";
+        }
+    }
+</script>
 
 </body>
 </html>
